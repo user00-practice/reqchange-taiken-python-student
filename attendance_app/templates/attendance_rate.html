@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}出席率 - 出席管理システム{% endblock %}
+{% block content %}
+<h1>出席率</h1>
+<table>
+    <tr><th>学籍番号</th><th>氏名</th><th>出席率</th></tr>
+    {% for s, r in rates %}
+    <tr><td>{{ s.student_id }}</td><td>{{ s.name }}</td><td>{{ r }}%</td></tr>
+    {% else %}
+    <tr><td colspan="3">登録済みの受講生はいません</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}
